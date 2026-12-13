@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+readonly image=sg-2026-0043-poc:vulnerable
+
+docker build --pull -t "$image" .
+docker run --rm --privileged --cgroupns=host "$image"

@@ -1,0 +1,14 @@
+$ docker build --pull \
+    --build-arg CRIO_COMMIT=9209fd24af47bd91ffa36f0d47edb7729783be00 \
+    -t sg-2026-0043-poc:patched .
+$ docker run --rm --privileged --cgroupns=host sg-2026-0043-poc:patched
+[*] CVE-2026-92574 security-context bypass PoC
+[*] CRI-O commit: 9209fd24af47bd91ffa36f0d47edb7729783be00
+[*] runc: runc version 1.1.5+ds1
+[*] CRIU: Version: 3.17.1
+[*] Kernel: 7.0.12-linuxkit
+[+] malicious checkpoint created from a privileged UID 0 process
+CreateContainer in sandbox from runtime service failed: rpc error: code = Unknown desc = cannot parse input: "/var/tmp/sg-2026-0043-poc/root-checkpoint.tar": invalid reference format
+
+Expected result: v1.36.6 defaults to checkpoint_only, so the local archive is not admitted to the restore path and no [PASS] line is printed.
+
